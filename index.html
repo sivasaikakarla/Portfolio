@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Doe - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        // Prevent FOUC (Flash of Unstyled Content)
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Light mode timeline */
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #38bdf8; /* sky-400 */
+            border: 4px solid #f0f9ff; /* sky-50 */
+        }
+        .timeline-path {
+            position: absolute;
+            left: -21px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% - 20px);
+            background-color: #e0e7ff; /* indigo-100 */
+        }
+        /* Dark mode timeline */
+        .dark .timeline-item:before {
+            background-color: #38bdf8; /* sky-400 */
+            border-color: #1e293b; /* slate-800 */
+        }
+        .dark .timeline-path {
+            background-color: #374151; /* gray-700 */
+        }
+        .blog-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.7s ease-in-out;
+        }
+        .blog-content.open {
+            max-height: 1000px; /* Adjust as needed */
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-300 transition-colors duration-500">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold text-slate-900 dark:text-white">John Doe</a>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#about" class="text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition duration-300">About</a>
+                <a href="#projects" class="text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition duration-300">Projects</a>
+                <a href="#timeline" class="text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition duration-300">Timeline</a>
+                <a href="#blog" class="text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition duration-300">Blog</a>
+                <a href="#contact" class="bg-sky-500 text-white px-4 py-2 rounded-full hover:bg-sky-600 transition duration-300">Contact</a>
+                <button id="theme-toggle" class="text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400">
+                    <svg id="theme-toggle-dark-icon" class="hidden h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg id="theme-toggle-light-icon" class="hidden h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </button>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-slate-800 dark:text-slate-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#about" class="block py-2 text-slate-600 dark:text-slate-300 hover:text-sky-500">About</a>
+            <a href="#projects" class="block py-2 text-slate-600 dark:text-slate-300 hover:text-sky-500">Projects</a>
+            <a href="#timeline" class="block py-2 text-slate-600 dark:text-slate-300 hover:text-sky-500">Timeline</a>
+            <a href="#blog" class="block py-2 text-slate-600 dark:text-slate-300 hover:text-sky-500">Blog</a>
+            <a href="#contact" class="block mt-2 bg-sky-500 text-white px-4 py-2 rounded-full text-center hover:bg-sky-600">Contact</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6">
+
+        <!-- Home Section -->
+        <section id="home" class="min-h-screen flex flex-col md:flex-row items-center justify-center text-center md:text-left pt-20">
+            <div class="md:w-1/2">
+                <h1 class="text-5xl md:text-7xl font-bold text-slate-900 dark:text-white leading-tight">Data Scientist & <br>AI Enthusiast</h1>
+                <p class="mt-6 text-lg text-slate-600 dark:text-slate-400 max-w-xl mx-auto md:mx-0">I Build End to End Deep Learning Solutions for clients.</p>
+                <div class="mt-8 flex justify-center md:justify-start space-x-4">
+                    <a href="#" class="text-slate-500 dark:text-slate-400 hover:text-sky-500 dark:hover:text-sky-400 transition duration-300">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12.013c0 4.418 2.865 8.166 6.839 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.03-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.82c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.577.688.482A10.001 10.001 0 0022 12.013C22 6.477 17.523 2 12 2z" clip-rule="evenodd" /></svg>
+                    </a>
+                    <a href="#" class="text-slate-500 dark:text-slate-400 hover:text-sky-500 dark:hover:text-sky-400 transition duration-300">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg>
+                    </a>
+                    <a href="#" class="text-slate-500 dark:text-slate-400 hover:text-sky-500 dark:hover:text-sky-400 transition duration-300">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 mt-10 md:mt-0 flex justify-center">
+                 <img src="https://placehold.co/400x400/e2e8f0/334155?text=Your+Photo" alt="Your Name" class="rounded-full shadow-2xl w-64 h-64 md:w-96 md:h-96 object-cover">
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 md:py-32">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-slate-900 dark:text-white">About Me</h2>
+                <p class="text-lg text-slate-500 dark:text-slate-400 mt-2">A little bit about my journey and skills.</p>
+            </div>
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-semibold text-slate-800 dark:text-slate-200 mb-4">Who I Am</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                        Hello! I'm Siva Sai, a passionate and detail-oriented Data Scientist based in Bengaluru. My journey into technology started with a fascination for how things work, which quickly evolved into a love for coding and building tangible products.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        I specialize in data Science and machine learning, with a strong focus on Pytorch. I thrive on solving complex problems and am committed to writing clean, efficient, and maintainable code. When I'm not coding, you can find me exploring new hiking trails or experimenting with new recipes in the kitchen.
+                    </p>
+                </div>
+                <div class="md:w-1/2">
+                     <h3 class="text-2xl font-semibold text-slate-800 dark:text-slate-200 mb-4">My Skills</h3>
+                     <div class="flex flex-wrap gap-3">
+                        <span class="bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-300 text-sm font-medium px-4 py-2 rounded-full">Python</span>
+                        <span class="bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-300 text-sm font-medium px-4 py-2 rounded-full">Pytorch</span>
+                        <span class="bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-300 text-sm font-medium px-4 py-2 rounded-full">Machine Learning</span>
+                        <span class="bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-300 text-sm font-medium px-4 py-2 rounded-full">Data Analysis</span>
+                        <span class="bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-300 text-sm font-medium px-4 py-2 rounded-full">Deep Learning</span>
+                        <span class="bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-300 text-sm font-medium px-4 py-2 rounded-full">Generative AI</span>
+                        <span class="bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-300 text-sm font-medium px-4 py-2 rounded-full">Transformers</span>
+                        <span class="bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-300 text-sm font-medium px-4 py-2 rounded-full">Git & GitHub</span>
+                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 md:py-32 bg-white dark:bg-slate-800 rounded-2xl -mx-6 px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-slate-900 dark:text-white">My Projects</h2>
+                <p class="text-lg text-slate-500 dark:text-slate-400 mt-2">Here are some of the things I've built.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <div class="bg-slate-50 dark:bg-slate-800/50 rounded-lg shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/a5f3fc/083344?text=Project+1" alt="Project 1" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-slate-800 dark:text-slate-200">E-commerce Platform</h3>
+                        <p class="text-slate-600 dark:text-slate-400 mb-4">A full-featured e-commerce site built with Next.js, Stripe for payments, and Sanity for content management.</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-sky-500 hover:text-sky-600 dark:text-sky-400 dark:hover:text-sky-300 font-medium">Live Demo</a>
+                            <a href="#" class="text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white font-medium">Source Code</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project Card 2 -->
+                <div class="bg-slate-50 dark:bg-slate-800/50 rounded-lg shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/a5f3fc/083344?text=Project+2" alt="Project 2" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-slate-800 dark:text-slate-200">Task Management App</h3>
+                        <p class="text-slate-600 dark:text-slate-400 mb-4">A collaborative task management tool with drag-and-drop functionality, built with React and Firebase.</p>
+                         <div class="flex space-x-4">
+                            <a href="#" class="text-sky-500 hover:text-sky-600 dark:text-sky-400 dark:hover:text-sky-300 font-medium">Live Demo</a>
+                            <a href="#" class="text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white font-medium">Source Code</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project Card 3 -->
+                <div class="bg-slate-50 dark:bg-slate-800/50 rounded-lg shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/a5f3fc/083344?text=Project+3" alt="Project 3" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-slate-800 dark:text-slate-200">Personal Blog</h3>
+                        <p class="text-slate-600 dark:text-slate-400 mb-4">A statically generated blog using Astro and Markdown, deployed on Vercel. Fast, secure, and SEO-friendly.</p>
+                         <div class="flex space-x-4">
+                            <a href="#" class="text-sky-500 hover:text-sky-600 dark:text-sky-400 dark:hover:text-sky-300 font-medium">Live Demo</a>
+                            <a href="#" class="text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white font-medium">Source Code</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Career Timeline Section -->
+        <section id="timeline" class="py-20 md:py-32">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-bold text-slate-900 dark:text-white">Career Timeline</h2>
+                <p class="text-lg text-slate-500 dark:text-slate-400 mt-2">My professional journey so far.</p>
+            </div>
+            <div class="relative max-w-2xl mx-auto">
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item relative pl-8 pb-12">
+                    <div class="timeline-path"></div>
+                    <h3 class="text-xl font-semibold text-slate-800 dark:text-slate-200">Senior Frontend Developer</h3>
+                    <p class="text-sky-600 dark:text-sky-400 font-medium">Tech Solutions Inc. | 2022 - Present</p>
+                    <p class="mt-2 text-slate-600 dark:text-slate-400">Leading the development of a new design system and mentoring junior developers. Focused on performance optimization and accessibility.</p>
+                </div>
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item relative pl-8 pb-12">
+                    <div class="timeline-path"></div>
+                    <h3 class="text-xl font-semibold text-slate-800 dark:text-slate-200">Frontend Developer</h3>
+                    <p class="text-sky-600 dark:text-sky-400 font-medium">Innovate Co. | 2020 - 2022</p>
+                    <p class="mt-2 text-slate-600 dark:text-slate-400">Developed and maintained client-facing web applications using React and Redux. Collaborated with UI/UX designers to implement pixel-perfect designs.</p>
+                </div>
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item relative pl-8 pb-12">
+                    <h3 class="text-xl font-semibold text-slate-800 dark:text-slate-200">Junior Web Developer</h3>
+                    <p class="text-sky-600 dark:text-sky-400 font-medium">Web Crafters | 2018 - 2020</p>
+                    <p class="mt-2 text-slate-600 dark:text-slate-400">Started my career building responsive websites for small businesses using HTML, CSS, and jQuery. Gained foundational skills in web development and client communication.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog" class="py-20 md:py-32 bg-white dark:bg-slate-800 rounded-2xl -mx-6 px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-slate-900 dark:text-white">From My Blog</h2>
+                <p class="text-lg text-slate-500 dark:text-slate-400 mt-2">Thoughts on tech, design, and life.</p>
+            </div>
+            <div class="max-w-3xl mx-auto space-y-8">
+                <!-- Blog Post 1 -->
+                <div class="bg-slate-50 dark:bg-slate-800/50 rounded-lg p-6">
+                    <h3 class="text-2xl font-semibold text-slate-800 dark:text-slate-200">Why Tailwind CSS is a Game Changer</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-3">Published on July 15, 2025</p>
+                    <p class="text-slate-600 dark:text-slate-400">Tailwind CSS has revolutionized the way I approach styling. It's a utility-first framework that provides low-level utility classes to build designs directly in your markup...</p>
+                    <div class="blog-content">
+                        <p class="text-slate-600 dark:text-slate-400 mt-4">This approach might seem verbose at first, but it offers incredible flexibility and speed. You are no longer fighting with opinionated framework styles. Instead, you're composing complex components from a constrained set of primitives. This leads to more consistent UIs and a much faster development workflow once you get the hang of it. I've found it particularly powerful when combined with component-based frameworks like React or Vue.</p>
+                    </div>
+                    <button class="blog-toggle text-sky-500 hover:text-sky-600 dark:text-sky-400 dark:hover:text-sky-300 font-medium mt-4">Read More</button>
+                </div>
+                <!-- Blog Post 2 -->
+                <div class="bg-slate-50 dark:bg-slate-800/50 rounded-lg p-6">
+                    <h3 class="text-2xl font-semibold text-slate-800 dark:text-slate-200">A Deep Dive into React Hooks</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-3">Published on June 28, 2025</p>
+                    <p class="text-slate-600 dark:text-slate-400">React Hooks, introduced in React 16.8, allow you to use state and other React features without writing a class. They are a fundamental shift in how we write React components...</p>
+                    <div class="blog-content">
+                        <p class="text-slate-600 dark:text-slate-400 mt-4">The most common hooks are `useState` and `useEffect`. `useState` lets you add state to functional components, while `useEffect` lets you perform side effects (like fetching data or subscribing to events). But there are many more, like `useContext`, `useReducer`, and `useCallback`. Understanding how to combine these hooks effectively is key to building powerful and maintainable React applications. They encourage a more functional programming style, which can lead to cleaner and more predictable code.</p>
+                    </div>
+                    <button class="blog-toggle text-sky-500 hover:text-sky-600 dark:text-sky-400 dark:hover:text-sky-300 font-medium mt-4">Read More</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 md:py-32 text-center">
+            <h2 class="text-4xl font-bold text-slate-900 dark:text-white">Get In Touch</h2>
+            <p class="text-lg text-slate-500 dark:text-slate-400 mt-4 max-w-2xl mx-auto">I'm currently available for freelance work and open to new opportunities. If you have a project in mind or just want to say hello, feel free to reach out!</p>
+            <a href="mailto:hello@johndoe.com" class="mt-8 inline-block bg-sky-500 text-white text-lg font-medium px-8 py-4 rounded-full hover:bg-sky-600 transition duration-300">
+                hello@johndoe.com
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 dark:bg-black/20 text-slate-400 py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 John Doe. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Blog post toggle
+        const blogToggles = document.querySelectorAll('.blog-toggle');
+        blogToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.previousElementSibling;
+                content.classList.toggle('open');
+                toggle.textContent = content.classList.contains('open') ? 'Read Less' : 'Read More';
+            });
+        });
+
+        // Dark/Light mode toggle
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+
+        // Set initial icon state
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            themeToggleLightIcon.classList.remove('hidden');
+        } else {
+            themeToggleDarkIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            // toggle icons inside button
+            themeToggleDarkIcon.classList.toggle('hidden');
+            themeToggleLightIcon.classList.toggle('hidden');
+
+            // if set via local storage previously
+            if (localStorage.getItem('theme')) {
+                if (localStorage.getItem('theme') === 'light') {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('theme', 'light');
+                }
+            // if NOT set via local storage previously
+            } else {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('theme', 'dark');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
